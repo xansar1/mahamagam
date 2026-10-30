@@ -1,0 +1,87 @@
+/* MAHAMAGHAM_ANNOUNCEMENT_FEATURE_V3 — half poster, green gradient on remaining space */
+.mgm-announcement-highlight {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #0b3026 0%, #123d2f 58%, #174a38 100%);
+  color: #f8f1e3;
+  border-bottom: 2px solid #d5ad5c;
+  padding: 34px 0;
+}
+.mgm-announcement-highlight .mgm-live-highlight__shell {
+  width: min(1290px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 68px);
+}
+.mgm-announcement-highlight .mgm-live-highlight__text { min-width: 0; }
+.mgm-announcement-highlight .mgm-live-highlight__eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #e6c16e; font-size: 12px; font-weight: 800;
+  letter-spacing: 2px; margin-bottom: 14px;
+}
+.mgm-announcement-highlight .mgm-live-highlight__text h2 {
+  color: #fffaf0; font-size: clamp(29px, 3.2vw, 46px);
+  line-height: 1.35; margin: 0 0 10px;
+}
+.mgm-announcement-highlight .mgm-live-highlight__text h2 em { color: #e6c16e; font-style: normal; }
+.mgm-announcement-highlight .mgm-live-highlight__text h3 {
+  margin: 0 0 15px; color: #e6c16e;
+  font-size: clamp(20px, 2vw, 27px); line-height: 1.55;
+}
+.mgm-announcement-highlight .mgm-live-highlight__desc {
+  color: #e7e7d9; font-size: 16px; line-height: 1.9;
+  margin: 0 0 18px; max-width: 620px;
+}
+.mgm-announcement-highlight .mgm-live-highlight__hint {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #f1cf80; font-weight: 800; text-decoration: none;
+  padding: 8px 0;
+}
+.mgm-announcement-highlight .mgm-live-highlight__hint:hover { color: #fff; }
+.mgm-announcement-highlight .mgm-announcement-poster {
+  display: block; width: 100%; min-width: 0; overflow: hidden;
+  padding: 0; border: 1px solid rgba(230,193,110,.75);
+  border-radius: 14px; background: #fff9ec;
+  box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+.mgm-announcement-highlight .mgm-announcement-poster img {
+  display: block; width: 100%; height: auto; aspect-ratio: auto;
+  object-fit: contain;
+}
+/* A half-height preview: crop only the poster display, never the original file/new.html */
+.mgm-announcement-highlight .mgm-announcement-poster {
+  height: clamp(300px, 31vw, 430px);
+}
+.mgm-announcement-highlight .mgm-announcement-poster img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+}
+@media (max-width: 760px) {
+  .mgm-announcement-highlight { padding: 26px 0; }
+  .mgm-announcement-highlight .mgm-live-highlight__shell {
+    width: calc(100% - 28px); grid-template-columns: minmax(0,1fr); gap: 24px;
+  }
+  .mgm-announcement-highlight .mgm-live-highlight__text h2 { font-size: clamp(28px,7vw,38px); }
+  .mgm-announcement-highlight .mgm-announcement-poster {
+    width: 100%; max-width: 520px; height: 300px; margin: 0 auto;
+  }
+}
+
+/* MAHAMAGHAM_ANNOUNCEMENT_FEATURE_V2 — orange shade fading into green */
+.mgm-announcement-highlight{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 0% 38%,rgba(177,61,19,.78) 0%,rgba(127,48,18,.52) 24%,rgba(14,57,44,.18) 52%,transparent 70%),linear-gradient(112deg,#8f2d10 0%,#49301c 24%,#0d392d 54%,#103d30 100%);border-bottom:1px solid rgba(230,189,98,.85)}
+.mgm-announcement-highlight:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(140,43,13,.20),rgba(7,48,37,.48) 58%,rgba(7,48,37,.82))}
+.mgm-announcement-highlight .mgm-live-highlight__shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);align-items:center;gap:clamp(28px,5vw,72px);width:min(1280px,calc(100% - 48px));margin:0 auto;padding:clamp(32px,4.5vw,64px) 0}
+.mgm-announcement-highlight .mgm-live-highlight__text{min-width:0}
+.mgm-announcement-highlight .mgm-live-highlight__eyebrow{color:#f0cc76;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.mgm-announcement-highlight .mgm-announcement-title{color:#fff8eb;font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.35;margin:18px 0 12px}
+.mgm-announcement-highlight .mgm-announcement-title span{color:#e8bd60}
+.mgm-announcement-highlight .mgm-live-highlight__text h3{margin:0 0 16px;color:#f0c96d;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.5}
+.mgm-announcement-highlight .mgm-live-highlight__desc{max-width:620px;color:#f8f0df;font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.9;margin:0 0 20px}
+.mgm-announcement-highlight .mgm-live-highlight__hint{display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;color:#f1c969;font-weight:800;line-height:1.7}
+.mgm-announcement-highlight .mgm-live-highlight__hint:hover{color:#fff1c7}
+.mgm-announcement-highlight .mgm-announcement-poster{position:relative;display:block;overflow:hidden;width:100%;height:clamp(280px,29vw,390px);padding:0;border:1px solid rgba(230,193,110,.7);border-radius:16px;background:#fff9ec;box-shadow:0 18px 45px rgba(0,0,0,.22);text-decoration:none}
+.mgm-announcement-highlight .mgm-announcement-poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(8,53,41,.12) 18%,rgba(8,53,41,.96) 100%);pointer-events:none}
+.mgm-announcement-highlight .mgm-announcement-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+@media(max-width:760px){.mgm-announcement-highlight .mgm-live-highlight__shell{grid-template-columns:1fr;width:min(100% - 32px,560px);gap:24px;padding:32px 0}.mgm-announcement-highlight .mgm-announcement-poster{height:clamp(250px,72vw,360px);max-width:520px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:no-preference){.mgm-announcement-highlight .mgm-announcement-poster{transition:transform .25s ease,box-shadow .25s ease}.mgm-announcement-highlight .mgm-announcement-poster:hover{transform:translateY(-3px);box-shadow:0 24px 55px rgba(0,0,0,.28)}}
