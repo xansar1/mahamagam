@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check assets/js/main.js"
+    "check": "node --check assets/js/main.js && node --check admin/admin.js && node --check api/admin/config.js && node --check api/admin/overview.js && node --check api/admin/enquiries.js && node --check api/admin/payments.js && node --check api/admin/_lib/auth.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
