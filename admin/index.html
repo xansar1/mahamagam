@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#171b18">
+  <title>Admin · Mahamagham 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main id="loginView" class="login-view">
+    <section class="login-card">
+      <div class="brand-mark">M</div>
+      <p class="eyebrow">MAHAMAGHAM 2027 · THIRUNAVAYA</p>
+      <h1>Admin portal</h1>
+      <p class="muted">Sign in with an approved organiser account to manage the website.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="primary-btn" type="submit">Sign in securely <span>↗</span></button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+      <a class="back-link" href="/">← Back to public website</a>
+    </section>
+    <p class="login-foot">Restricted access · Mahamagham administration</p>
+  </main>
+
+  <div id="appView" class="app-view" hidden>
+    <aside class="sidebar">
+      <a class="side-brand" href="/admin/"><span class="brand-mark small">M</span><span><b>MAHAMAGHAM</b><small>ADMINISTRATION</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Admin sections">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-view="enquiries"><span class="nav-icon">✉</span>Enquiries <span id="enquiryBadge" class="nav-count"></span></button>
+        <button class="nav-link" data-view="payments"><span class="nav-icon">₹</span>Payments</button>
+        <a class="nav-link external" href="https://vercel.com/dashboard" target="_blank" rel="noopener"><span class="nav-icon">↗</span>Traffic analytics</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="secure-dot"></span><span><b>Secure session</b><small>Authorised access only</small></span></div>
+        <button id="logoutBtn" class="logout-btn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <div><p class="eyebrow">THIRUNAVAYA · KERALA</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="top-actions"><span id="adminEmail" class="admin-email"></span><button id="refreshBtn" class="icon-btn" aria-label="Refresh data" title="Refresh">↻</button></div>
+      </header>
+      <div id="appMessage" class="app-message" role="status"></div>
+
+      <section class="view-panel active" id="overviewPanel">
+        <div class="welcome-row"><div><h3>Namaste, welcome back.</h3><p>Your Mahamagham website activity at a glance.</p></div><span class="date-chip" id="todayLabel"></span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-head"><span>Total enquiries</span><span class="metric-icon">✉</span></div><strong id="metricEnquiries">—</strong><small>All recorded website enquiries</small></article>
+          <article class="metric-card"><div class="metric-head"><span>Payment intents</span><span class="metric-icon">◇</span></div><strong id="metricIntents">—</strong><small>Contribution requests created</small></article>
+          <article class="metric-card"><div class="metric-head"><span>Payment records</span><span class="metric-icon">₹</span></div><strong id="metricPayments">—</strong><small>Recorded Razorpay transactions</small></article>
+          <article class="metric-card featured"><div class="metric-head"><span>Captured contributions</span><span class="metric-icon">✧</span></div><strong id="metricRevenue">—</strong><small>Only records marked paid</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel-card recent-card"><div class="panel-heading"><div><p class="eyebrow">FOLLOW UP</p><h3>Recent enquiries</h3></div><button class="text-btn" data-open-view="enquiries">View all ↗</button></div><div id="recentEnquiries" class="table-wrap"><div class="empty-state">Loading enquiries…</div></div></article>
+          <article class="panel-card analytics-card"><div class="panel-heading"><div><p class="eyebrow">SITE PERFORMANCE</p><h3>Visitor analytics</h3></div><span class="live-pill">Vercel</span></div><div class="analytics-symbol">⌁</div><p class="analytics-copy">Page-view and visitor reports are provided by Vercel Web Analytics. They are not stored in the Mahamagham payments database.</p><a class="primary-btn compact" href="https://vercel.com/dashboard" target="_blank" rel="noopener">Open Vercel analytics ↗</a><small class="footnote">If analytics is not enabled for the production project, enable it in Vercel first.</small></article>
+        </div>
+      </section>
+
+      <section class="view-panel" id="enquiriesPanel">
+        <div class="section-intro"><div><p class="eyebrow">COMMUNICATIONS</p><h3>Website enquiries</h3><p>Review messages and update their follow-up status.</p></div><span class="record-count" id="enquiryCount">— records</span></div>
+        <div class="toolbar"><input id="enquirySearch" type="search" placeholder="Search name, phone or email…" aria-label="Search enquiries"><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div>
+        <div class="panel-card table-card"><div id="enquiriesTable" class="table-wrap"><div class="empty-state">Loading enquiries…</div></div></div>
+      </section>
+
+      <section class="view-panel" id="paymentsPanel">
+        <div class="section-intro"><div><p class="eyebrow">CONTRIBUTIONS</p><h3>Payment history</h3><p>Razorpay payment records linked to their contribution requests.</p></div><span class="record-count" id="paymentCount">— records</span></div>
+        <div class="panel-card table-card"><div id="paymentsTable" class="table-wrap"><div class="empty-state">Loading payment records…</div></div></div>
+      </section>
+      <footer class="app-footer">Mahamagham 2027 · Administration portal <span>Public website remains separate</span></footer>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
