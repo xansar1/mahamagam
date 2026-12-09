@@ -154,11 +154,8 @@
       <input type="hidden" name="kind">
       <input type="hidden" name="category">
       <div class="form-grid">
-        <div class="field"><label>Name</label><input name="name" autocomplete="name" required></div>
-        <div class="field"><label>Phone</label><input name="phone" inputmode="tel" autocomplete="tel" required></div>
-        <div class="field full"><label>Email</label><input name="email" type="email" autocomplete="email" required></div>
-        <div class="field full"><label id="paymentAmountLabel">Contribution amount (₹)</label><input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter amount" required><small class="payment-amount-hint" id="paymentAmountHint"></small></div>
-        <div class="field full"><label>Message / dedication <span>optional</span></label><textarea name="message" placeholder="Optional note"></textarea></div>
+        <div class="field full"><label>Name</label><input name="name" autocomplete="name" maxlength="120" required></div>
+        <div class="field full"><label id="paymentAmountLabel">Contribution amount (₹)</label><input name="amount" type="number" min="1" max="10000000" step="1" inputmode="numeric" placeholder="Enter amount" required><small class="payment-amount-hint" id="paymentAmountHint">Enter the amount you wish to contribute.</small></div>
         <div class="field full"><button class="btn btn-gold checkout-submit" type="submit">Continue to secure payment →</button></div>
       </div>
     </form>
