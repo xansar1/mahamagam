@@ -147,32 +147,28 @@ function initSupportPayments(){
     amountInput.placeholder='Enter amount';
     amountInput.value='';
     if(amountLabel)amountLabel.textContent='Contribution amount (₹)';
-    if(amountHint)amountHint.textContent='Enter the contribution amount for your records. The official Razorpay payment page will open next.';
+    if(amountHint)amountHint.textContent='Enter the amount you wish to contribute.';
     submit.disabled=false;
     submit.textContent=defaultSubmitLabel;
-    submit.dataset.label=defaultSubmitLabel;
 
-    const purposeText=`Purpose: ${category}`;
     if(option?.customAmount){
-      if(amountHint)amountHint.textContent='Enter the contribution amount, then continue to the official Razorpay payment page.';
+      if(amountHint)amountHint.textContent='Enter the amount you wish to contribute.';
     }else if(option?.available&&Number(option.amountRupees)>0){
       amountInput.value=String(Number(option.amountRupees));
       amountInput.readOnly=true;
       amountInput.placeholder='';
       if(amountLabel)amountLabel.textContent='Contribution amount (fixed)';
-      if(amountHint)amountHint.textContent='The amount shown is for your reference. Confirm the payable amount on Razorpay.';
+      if(amountHint)amountHint.textContent='This is the approved contribution amount for this option.';
     }else if(option){
-      if(amountHint)amountHint.textContent='The official Razorpay page will collect the contribution amount.';
+      if(amountHint)amountHint.textContent='Enter the amount you wish to contribute.';
     }
 
-    document.getElementById('checkoutPurpose').textContent=purposeText;
+    document.getElementById('checkoutPurpose').textContent=`Purpose: ${category}`;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
     document.body.classList.add('modal-open');
-    showFormStatus(status,'','info');
     status?.classList.remove('show');
-
-    availability.textContent='Continue to the official Mahamagham Razorpay contribution page.';
+    availability.textContent='Your contribution details will be recorded before opening the official Razorpay page.';
     note?.classList.add('ready');
     note?.classList.remove('unavailable');
   };
@@ -203,32 +199,40 @@ function initSupportPayments(){
     setTimeout(()=>target.elements.name?.focus(),450);
   }));
 
-  form.addEventListener('submit',e=>{
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!form.reportValidity())return;
 
-    // The user requested a direct handoff to the organiser's existing Razorpay Payment Page.
-    // Do not create a second Razorpay order or mark anything as paid from this browser action.
+    const payload={
+      name:form.elements.name.value.trim(),
+      amount:form.elements.amount.value,
+      optionKey:form.elements.optionKey.value,
+      kind:form.elements.kind.value,
+      category:form.elements.category.value
+    };
     submit.disabled=true;
-    submit.textContent='Opening Razorpay…';
-    showFormStatus(status,'Opening the official Mahamagham contribution payment page…','info');
+    submit.textContent='Saving contribution…';
+    showFormStatus(status,'Recording your contribution details securely…','info');
 
-    const paymentWindow=window.open(contributionPaymentUrl,'_blank','noopener');
-    if(!paymentWindow){
-      showFormStatus(status,'Your browser blocked the payment page. Please allow pop-ups and try again.','error');
+    try{
+      await jsonRequest(apiPath('/api/contribution-requests'),{
+        method:'POST',
+        body:JSON.stringify(payload)
+      });
+      showFormStatus(status,'Details saved. Opening the official Razorpay payment page…','success');
+      window.location.assign(contributionPaymentUrl);
+    }catch(err){
+      console.error('Contribution request failed',err);
+      showFormStatus(status,'We could not save your contribution details. Please try again in a moment.','error');
       submit.disabled=false;
       submit.textContent=defaultSubmitLabel;
-      return;
     }
-    close();
-    submit.disabled=false;
-    submit.textContent=defaultSubmitLabel;
   });
 
   const visiblePaymentStatus=document.getElementById('visiblePaymentStatus');
   const visiblePriceNodes=document.querySelectorAll('[data-payment-price]');
   if(visiblePaymentStatus){
-    visiblePaymentStatus.textContent='Continue to the official Razorpay contribution page to complete your payment.';
+    visiblePaymentStatus.textContent='Your name and contribution amount are recorded before you continue to Razorpay.';
     visiblePaymentStatus.classList.add('ready');
     visiblePaymentStatus.classList.remove('unavailable');
   }
