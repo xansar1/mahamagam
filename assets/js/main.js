@@ -1,8 +1,8 @@
 
 const SITE = {
   email: 'mail@mahamagham.com',
-  phone: '+91 88913 85222',
-  whatsapp: '918891385222',
+  phone: '+91 88914 58222',
+  whatsapp: '918891458222',
   instagram: 'https://www.instagram.com/mahamagha_mahotsavam/',
   youtube: 'https://www.youtube.com/channel/UC5oJ4zNocTQKuPHiYaDxElA',
   location: 'Sri Panch Dasnam Juna Akhada, Thirunnavaya, Malappuram, Kerala 676301'
