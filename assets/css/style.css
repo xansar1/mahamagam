@@ -445,8 +445,8 @@ body{
 
 /* Theertha Snanam calendar */
 .theertha-intro{max-width:760px;margin:0 0 28px}
-.theertha-calendar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.theertha-column{display:flex;flex-direction:column;gap:18px;min-width:0}
+.theertha-calendar{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.theertha-column{display:contents}
 .theertha-month{padding:24px;border:1px solid rgba(154,52,18,.14);border-radius:18px;background:rgba(255,249,240,.82);box-shadow:0 12px 30px rgba(88,29,9,.05)}
 .theertha-month h3{font:400 1.55rem var(--serif);margin:0 0 14px;color:var(--green)}
 .theertha-month ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -455,5 +455,5 @@ body{
 .theertha-month time{font-weight:700;color:var(--green3);font-variant-numeric:tabular-nums}
 .theertha-more{margin-top:22px;min-width:190px}
 .theertha-month [hidden]{display:none!important}
-@media(max-width:700px){.theertha-calendar{display:flex;flex-direction:column;gap:13px}.theertha-column{display:contents}.theertha-month-january{order:1}.theertha-month-february{order:2}.theertha-month-march{order:3}.theertha-month{padding:19px}.theertha-month li{grid-template-columns:94px minmax(0,1fr);gap:9px;font-size:.84rem}}
+@media(max-width:700px){.theertha-calendar{gap:13px}.theertha-month{padding:19px}.theertha-month li{grid-template-columns:94px minmax(0,1fr);gap:9px;font-size:.84rem}}
 
