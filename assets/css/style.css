@@ -457,5 +457,5 @@ body{
 @media(max-width:700px){.theertha-calendar{grid-template-columns:1fr;gap:13px}.theertha-month{padding:19px}.theertha-month li{grid-template-columns:94px minmax(0,1fr);gap:9px;font-size:.84rem}}
 
 /* Keep March directly beneath February when the extra sacred days are expanded. */
-.theertha-month-march{grid-column:2}
+.theertha-month-march{grid-column:1}
 @media(max-width:700px){.theertha-month-march{grid-column:1}}
